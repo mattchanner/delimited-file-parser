@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1FE576D8-E791-4728-9B73-A9E2A083A766}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RPL.DelimitedFileParser</RootNamespace>
+    <AssemblyName>RPL.DelimitedFileParser</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Reactive.Core, Version=3.0.3000.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.Core.3.1.1\lib\net46\System.Reactive.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Interfaces, Version=3.0.1000.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.Interfaces.3.1.1\lib\net45\System.Reactive.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Linq, Version=3.0.3000.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.Linq.3.1.1\lib\net46\System.Reactive.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Attributes\AllowedValuesAttribute.cs" />
+    <Compile Include="Attributes\ColumnNameAttribute.cs" />
+    <Compile Include="Attributes\ColumnOrderAttribute.cs" />
+    <Compile Include="Attributes\ConversionType.cs" />
+    <Compile Include="Attributes\FieldConverterAttribute.cs" />
+    <Compile Include="Attributes\FieldDelimiterAttribute.cs" />
+    <Compile Include="Attributes\IgnoreFieldAttribute.cs" />
+    <Compile Include="Attributes\NumericValidatorAttribute.cs" />
+    <Compile Include="Attributes\RegexValidatorAttribute.cs" />
+    <Compile Include="Attributes\RequiredFieldAttribute.cs" />
+    <Compile Include="Attributes\ValidatorAttribute.cs" />
+    <Compile Include="Builder\DelimitedInputBuilder.cs" />
+    <Compile Include="Builder\DelimitedInputBuilderFromAttributes.cs" />
+    <Compile Include="Builder\PropertyMapping.cs" />
+    <Compile Include="Exceptions\InvalidConversionTypeException.cs" />
+    <Compile Include="Exceptions\InvalidFileHeaderRowException.cs" />
+    <Compile Include="Exceptions\UnsupportedPropertyTypeException.cs" />
+    <Compile Include="FieldConverters\BooleanConverter.cs" />
+    <Compile Include="FieldConverters\ConversionResult.cs" />
+    <Compile Include="FieldConverters\DateTimeConverter.cs" />
+    <Compile Include="FieldConverters\DecimalConverter.cs" />
+    <Compile Include="FieldConverters\DoubleConverter.cs" />
+    <Compile Include="FieldConverters\GuidConverter.cs" />
+    <Compile Include="FieldConverters\IFieldConverter.cs" />
+    <Compile Include="FieldConverters\IntegerConverter.cs" />
+    <Compile Include="FieldConverters\StringConverter.cs" />
+    <Compile Include="Helpers\Ensure.cs" />
+    <Compile Include="Parser\DelimiterFileParser.cs" />
+    <Compile Include="Parser\IDelimitedFileParser.cs" />
+    <Compile Include="Parser\ParsedRowResult.cs" />
+    <Compile Include="Parser\PropertyError.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\SR.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SR.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Validation\AllowedValuesFieldValidator.cs" />
+    <Compile Include="Validation\IFieldValidator.cs" />
+    <Compile Include="Validation\NumericFieldValidator.cs" />
+    <Compile Include="Validation\RegexFieldValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\SR.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>SR.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="RPL.DelimitedFileParser.nuspec" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

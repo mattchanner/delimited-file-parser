@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package >
+  <metadata>
+    <id>RPL.DelimitedFileParser</id>
+    <version>1.7.7</version>
+    <title>Delimited File Parser</title>
+    <authors>Matt Channer</authors>
+    <owners>Matt Channer</owners>
+    <projectUrl>https://github.rpl.systems/matt-channer/delimited-file-parser</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>A delimited file parser for .NET</description>
+    <releaseNotes></releaseNotes>
+    <copyright>Copyright 2018</copyright>
+    <tags>Delimited Parser</tags>
+    <dependencies>
+      <dependency id="System.Reactive.Core" version="3.1.1"/>
+      <dependency id="System.Reactive.Interfaces" version="3.1.1"/>
+      <dependency id="System.Reactive.Linq" version="3.1.1"/>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="bin\Release\RPL.DelimitedFileParser.dll" target="lib\net46" />
+    <file src="bin\Release\RPL.DelimitedFileParser.pdb" target="lib\net46" />
+  </files>
+</package>
