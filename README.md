@@ -1,4 +1,4 @@
-# RPL.DelimitedFileParser
+# DelimitedFileParser
 
 A delimited file parser with support for mapping CSV data to generic types.
 
@@ -240,7 +240,7 @@ public class ConstainedClass
 ### Extensible attribute validation
 It is possible for a client to extend the validation system by defining their own custom validator attributes.  
 
-As a bogus example, we will create an attribute that enforces values to be in title case. A new attribute type needs to be created that extends `RPL.DelimitedFileParser.Attributes.ValidatorAttribute`
+As a bogus example, we will create an attribute that enforces values to be in title case. A new attribute type needs to be created that extends `DelimitedFileParser.Attributes.ValidatorAttribute`
 
 e.g.
 ```cs
