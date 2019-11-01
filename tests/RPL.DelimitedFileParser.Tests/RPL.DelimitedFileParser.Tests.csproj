@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{EFDBE86F-9753-4E0B-8190-933E6DAD2935}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RPL.DelimitedFileParser.Tests</RootNamespace>
+    <AssemblyName>RPL.DelimitedFileParser.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FluentAssertions, Version=5.9.0.0, Culture=neutral, PublicKeyToken=33f2691a05b67b6a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\FluentAssertions.5.9.0\lib\net45\FluentAssertions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Reactive, Version=4.2.0.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.4.2.0\lib\net46\System.Reactive.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Core, Version=3.0.3000.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.Core.4.2.0\lib\net46\System.Reactive.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Interfaces, Version=3.0.3000.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.Interfaces.4.2.0\lib\net46\System.Reactive.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Linq, Version=3.0.3000.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reactive.Linq.4.2.0\lib\net46\System.Reactive.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.CompilerServices.Unsafe.4.6.0\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Tasks.Extensions.4.5.3\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Converters\When_an_int32_converter_is_given_an_invalid_int_string.cs" />
+    <Compile Include="Converters\When_an_int32_converter_is_given_a_valid_int_string.cs" />
+    <Compile Include="Converters\When_a_bool_converter_is_given_an_invalid_bool_string.cs" />
+    <Compile Include="Converters\When_a_bool_converter_is_given_a_valid_bool_string.cs" />
+    <Compile Include="Converters\When_a_bool_converter_is_given_a_yes_no_string.cs" />
+    <Compile Include="Converters\When_a_datetime_converter_is_given_an_alternate_format_for_error_reporting.cs" />
+    <Compile Include="Converters\When_a_datetime_converter_is_given_an_invalid_date_string.cs" />
+    <Compile Include="Converters\When_a_datetime_converter_is_given_a_valid_date_string.cs" />
+    <Compile Include="Converters\When_a_datetime_converter_uses_an_incorrect_date_format_for_the_culture.cs" />
+    <Compile Include="Converters\When_a_datetime_converter_uses_an_supplied_formatter.cs" />
+    <Compile Include="Converters\When_a_decimal_converter_is_given_an_invalid_decimal_string.cs" />
+    <Compile Include="Converters\When_a_decimal_converter_is_given_a_valid_decimal_string.cs" />
+    <Compile Include="Converters\When_a_guid_converter_is_given_an_invalid_guid_string.cs" />
+    <Compile Include="Converters\When_a_guid_converter_is_given_a_valid_guid_string.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_date_conversion_type_is_added_to_a_non_date_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_an_allowed_values_attribute.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_an_ignore_field_attribute.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_an_unsupported_property_type.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_bool_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_column_order_attribute.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_custom_column_name.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_custom_field_delimiter.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_datetime_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_decimal_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_double_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_field_converter_attribute.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_guid_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_int32_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_nullable_bool_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_nullable_datetime_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_nullable_decimal_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_nullable_double_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_nullable_guid_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_nullable_int32_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_regex_attribute.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_required_attribute.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_a_string_property.cs" />
+    <Compile Include="DelimitedInputBuilderTests\When_a_record_has_no_column_order_attribute.cs" />
+    <Compile Include="Parsing\DelimitedInputParserTests.cs" />
+    <Compile Include="Parsing\With_an_exported_record_with_explicit_ordering.cs" />
+    <Compile Include="Parsing\With_an_exported_record_with_no_explicit_ordering.cs" />
+    <Compile Include="Parsing\With_an_exported_record_containing_explicit_and_implicit_ordering.cs" />
+    <Compile Include="Parsing\With_an_invalid_csv_containing_an_incorrect_header_row.cs" />
+    <Compile Include="Parsing\With_a_csv_containing_boolean_yes_no_values.cs" />
+    <Compile Include="Parsing\With_a_csv_containing_content_with_whitespaces.cs" />
+    <Compile Include="Parsing\With_a_csv_containing_content_with_whitespaces_in_quotes.cs" />
+    <Compile Include="Parsing\With_a_csv_containing_regex_validation_errors.cs" />
+    <Compile Include="Parsing\With_a_csv_file_containing_blanks.cs" />
+    <Compile Include="Parsing\With_a_valid_csv_mapped_to_a_record.cs" />
+    <Compile Include="Parsing\With_a_valid_csv_using_column_name_mappings.cs" />
+    <Compile Include="Parsing\With_a_valid_csv_with_quoted_strings_mapped_to_a_record.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Attributes\With_an_allowed_values_attribute.cs" />
+    <Compile Include="Attributes\With_a_numeric_field_attribute.cs" />
+    <Compile Include="Utilities\LocaleSwitcher.cs" />
+    <Compile Include="Utilities\PropertyUtilities.cs" />
+    <Compile Include="Validators\With_an_allowed_values_validator_and_value_not_present.cs" />
+    <Compile Include="Validators\With_an_allowed_values_validator_and_value_present.cs" />
+    <Compile Include="Validators\With_a_numeric_field_validator_and_a_value_in_range.cs" />
+    <Compile Include="Validators\With_a_numeric_field_validator_and_a_value_too_large.cs" />
+    <Compile Include="Validators\With_a_numeric_field_validator_and_a_value_too_small.cs" />
+    <Compile Include="Validators\With_a_regex_field_validator.cs" />
+    <Compile Include="Attributes\With_a_regex_validator_attribute.cs" />
+    <Compile Include="Validators\With_a_regex_field_validator_and_a_null_value.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RPL.DelimitedFile\RPL.DelimitedFile.csproj">
+      <Project>{40b5acce-336b-4a5a-bdda-71f249562273}</Project>
+      <Name>RPL.DelimitedFile</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
