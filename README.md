@@ -376,7 +376,7 @@ Body Weight,Date Weighed,Genus,Name,Order,Sleep Total\r\n
 ```
 
 ## Column ordering
-You may have observed that the example headers output by the parser are sorted alphanumerically.  This may desired as a user is likely to expect key fields for the record to appear at the start of the table. It is possible to influence the ordering within the parser by assigning `[ColumnOrder]` attributes to each of the properties.  This attribute takes a position number which is then used to sort the properties in the parser prior to generating the headers.
+You may have observed that the example headers output by the parser are sorted alphanumerically.  This may be undesirable as a user is likely to expect key fields for the record to appear at the start of the table. It is possible to influence the ordering within the parser by assigning `[ColumnOrder]` attributes to each of the properties.  This attribute takes a position number which is then used to sort the properties in the parser prior to generating the headers.
 
 The column order property can start at any position, not just 0 and can also be ommited from non key properties or even be duplicated across groups of properties.  The properties are sorted initially by their position, and then by their column name.
 
