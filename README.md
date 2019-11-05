@@ -1,12 +1,12 @@
 # DelimitedFileParser
 
+A delimited file parser with support for mapping CSV data to generic types.
+
 # Installation
 
-```cli
-> Install-Package DelimitedFileParser -Version 1.0.0
+```bash
+> Install-Package DelimitedFileParser
 ```
-
-A delimited file parser with support for mapping CSV data to generic types.
 
 # Getting started
 
