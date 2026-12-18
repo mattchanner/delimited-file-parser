@@ -1,0 +1,3 @@
+# Only the public API is documented. Internals are already excluded because they are `internal`; this file is here
+# so rules can be added without touching docfx.json.
+apiRules: []
