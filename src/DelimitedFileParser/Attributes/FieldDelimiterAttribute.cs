@@ -1,4 +1,4 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
     using System;
 
@@ -6,7 +6,7 @@
     /// A class level attribute used for specifying a delimiter for the file
     /// </summary>
     [AttributeUsage(AttributeTargets.Class)]
-    public class FieldDelimiterAttribute : Attribute
+    public sealed class FieldDelimiterAttribute : Attribute
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="FieldDelimiterAttribute"/> class

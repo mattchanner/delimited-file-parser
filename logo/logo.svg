@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Delimited File Parser Logo">
+  
+  <rect width="128" height="128" rx="28" fill="#512BD4" />
+
+  
+  <rect x="24" y="24" width="80" height="80" rx="10" fill="none" stroke="#FFFFFF" stroke-width="6" />
+
+  
+  <rect x="36" y="40" width="22" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="36" y="59" width="22" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="36" y="78" width="22" height="10" rx="5" fill="#FFFFFF" />
+
+  
+  <circle cx="66" cy="45" r="4" fill="#A58BF5" />
+  <circle cx="66" cy="64" r="4" fill="#A58BF5" />
+  <circle cx="66" cy="83" r="4" fill="#A58BF5" />
+
+  
+  <rect x="74" y="40" width="18" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="74" y="59" width="18" height="10" rx="5" fill="#FFFFFF" />
+  <rect x="74" y="78" width="18" height="10" rx="5" fill="#FFFFFF" />
+</svg>

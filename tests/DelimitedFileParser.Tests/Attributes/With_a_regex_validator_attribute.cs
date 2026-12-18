@@ -1,16 +1,13 @@
-﻿namespace DelimitedFileParser.Tests.Attributes
+namespace DelimitedFileParser.Tests.Attributes
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Validation;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class RegexValidatorAttributeToFieldValidatorTest
     {
-        [TestMethod]
+        [Fact]
         public void With_a_regex_validator_attribute()
         {
             var attr = new RegexValidatorAttribute("[0-9]", "Invalid field value found, expected only numbers");

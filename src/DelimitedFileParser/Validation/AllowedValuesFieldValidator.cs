@@ -1,16 +1,15 @@
-﻿namespace DelimitedFileParser.Validation
+namespace DelimitedFileParser.Validation
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.Linq;
-
-    using DelimitedFileParser.Builder;
     using DelimitedFileParser.Properties;
 
     /// <summary>
     /// A field validator used for constraining a field value to a list of predefined values
     /// </summary>
-    internal class AllowedValuesFieldValidator : IFieldValidator
+    internal sealed class AllowedValuesFieldValidator : IFieldValidator
     {
         /// <summary> The delimited list of allowed values, used for error reporting </summary>
         private readonly string allowedValuesString;
@@ -21,8 +20,10 @@
         /// <param name="allowedValues">The values to constrain the field to</param>
         public AllowedValuesFieldValidator(string[] allowedValues)
         {
+            ArgumentNullException.ThrowIfNull(allowedValues);
+
             this.AllowedValues = allowedValues;
-            this.allowedValuesString = this.AllowedValues.Aggregate((a, b) => $"{a}, {b}");
+            this.allowedValuesString = string.Join(", ", allowedValues);
         }
 
         /// <summary>
@@ -30,16 +31,18 @@
         /// </summary>
         public string[] AllowedValues { get; }
 
-        /// <inheritdoc cref="IFieldValidator.Validate"/>
-        public bool Validate(string fieldValue, PropertyMapping property, ICollection<string> errorCollector)
+        /// <inheritdoc />
+        public bool Validate(string fieldValue, FieldValidationContext context, ICollection<string> errorCollector)
         {
-            if (!AllowedValues.Any(v => v.Equals(fieldValue, StringComparison.OrdinalIgnoreCase)))
+            if (this.AllowedValues.Any(v => v.Equals(fieldValue, StringComparison.OrdinalIgnoreCase)))
             {
-                errorCollector.Add(string.Format(SR.AllowedValues_Not_In_List, allowedValuesString));
-                return false;
+                return true;
             }
 
-            return true;
+            errorCollector.Add(
+                string.Format(CultureInfo.CurrentCulture, SR.AllowedValues_Not_In_List, this.allowedValuesString)
+            );
+            return false;
         }
     }
 }

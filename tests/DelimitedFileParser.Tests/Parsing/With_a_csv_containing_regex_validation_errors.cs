@@ -1,58 +1,22 @@
-﻿namespace DelimitedFileParser.Tests.Parsing
+namespace DelimitedFileParser.Tests.Parsing
 {
-    using System.Linq;
-    using System.Reactive;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
-    using DelimitedFileParser.Builder;
-    using DelimitedFileParser.Parser;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
-    public class RegexValidationFailuresInCsvTest : DelimitedInputParserTests<RegexValidationFailuresInCsvTest.TestRecord>
+    public class RegexValidationFailuresInCsvTest
     {
-        public override string Csv => "StringProperty\r12345\rnot a number\r";
-
-        public override TestRecord[] Expected => new[]
-        {
-            new TestRecord { StringProperty = "12345"},
-            new TestRecord { StringProperty = "not a number" },
-        };
-
-        [TestMethod]
+        [Fact]
         public void With_a_csv_containing_regex_validation_errors()
         {
-            IDelimitedFileParser<TestRecord> parser =
-                DelimitedInputBuilder
-                    .For<TestRecord>()
-                    .MapFromAttributes()
-                    .Build();
+            var rows = ParserTestHelpers.ParseAll<TestRecord>("StringProperty\r12345\rnot a number\r");
 
-            parser.RowParsed.Subscribe(
-                Observer.Create<ParsedRowResult<TestRecord>>(
-                    row =>
-                    {
-                        if ((row.LineNumber - 2) == 0)
-                        {
-                            row.Success.Should().BeTrue();
-                        }
-                        else
-                        {
-                            row.Success.Should().BeFalse();
-                            row.FieldErrors.Count().Should().Be(1);
-                            row.FieldErrors.First().ErrorMessage.Should().Be("Invalid Number");
-                        }
-                    },
-                    error =>
-                    {
-                        Assert.Fail($"Unexpected exception raised: {error.ToString()}");
-                    },
-                    () => { }));
-
-            parser.ParseStream(this.CreateStream());
+            rows.Should().HaveCount(2);
+            rows[0].Success.Should().BeTrue();
+            rows[0].LineNumber.Should().Be(2);
+            rows[1].Success.Should().BeFalse();
+            rows[1].LineNumber.Should().Be(3);
+            rows[1].FieldErrors.Should().ContainSingle().Which.ErrorMessage.Should().Be("Invalid Number");
         }
 
         public class TestRecord

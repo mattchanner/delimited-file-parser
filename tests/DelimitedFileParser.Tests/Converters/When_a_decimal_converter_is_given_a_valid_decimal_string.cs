@@ -1,15 +1,12 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class DecimalConverterPositiveTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_decimal_converter_is_given_a_valid_decimal_string()
         {
             var result = new DecimalConverter(false).ConvertField("123.456");

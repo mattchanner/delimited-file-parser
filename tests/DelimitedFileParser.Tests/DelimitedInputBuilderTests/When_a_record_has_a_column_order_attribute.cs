@@ -1,28 +1,22 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
     using System;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Builder;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class ColumnOrderTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_record_has_a_column_order_attribute()
         {
-            DelimitedInputBuilder<Record> builder =
-                DelimitedInputBuilder.For<Record>().MapFromAttributes();
+            DelimitedInputBuilder<Record> builder = DelimitedInputBuilder.For<Record>().MapFromAttributes();
 
             var mappings = builder.Mappings();
 
             mappings.Count.Should().Be(1);
-            mappings[0].DisplayPosition.HasValue.Should().BeTrue();
-            mappings[0].DisplayPosition.GetValueOrDefault().Should().Be(10);
+            mappings[0].DisplayPosition.Should().Be(10);
         }
 
         public class Record

@@ -1,16 +1,13 @@
-﻿namespace DelimitedFileParser.Tests.Attributes
+namespace DelimitedFileParser.Tests.Attributes
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Validation;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class NumericValidatorAttributeToFieldValidatorTest
     {
-        [TestMethod]
+        [Fact]
         public void With_a_numeric_field_attribute()
         {
             var attr = new NumericValidatorAttribute(10d, 20d);

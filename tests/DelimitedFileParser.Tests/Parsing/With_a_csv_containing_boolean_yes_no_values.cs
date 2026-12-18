@@ -1,52 +1,19 @@
-﻿namespace DelimitedFileParser.Tests.Parsing
+namespace DelimitedFileParser.Tests.Parsing
 {
-    using System.Reactive;
-
     using FluentAssertions;
+    using Xunit;
 
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-    using DelimitedFileParser.Builder;
-    using DelimitedFileParser.Parser;
-
-    [TestClass]
-    public class DelimitedFileParserWithBoolYesNoCsv : DelimitedInputParserTests<DelimitedFileParserWithBoolYesNoCsv.TestRecord>
+    public class DelimitedFileParserWithBoolYesNoCsv
     {
-        public override string Csv => "Boolean1,Boolean2\r\nYes,no\r\nno,yes";
-
-        public override TestRecord[] Expected => new[]
-        {
-            new TestRecord { Boolean1 = true, Boolean2 = false },
-            new TestRecord { Boolean1 = false, Boolean2 = true }
-        };
-
-        [TestMethod]
+        [Fact]
         public void With_a_csv_containing_boolean_yes_no_values()
         {
-            IDelimitedFileParser<TestRecord> parser =
-                DelimitedInputBuilder
-                    .For<TestRecord>()
-                    .MapFromAttributes()
-                    .Build();
+            var rows = ParserTestHelpers.ParseAll<TestRecord>("Boolean1,Boolean2\r\nYes,no\r\nno,yes");
 
-            parser.RowParsed.Subscribe(
-                Observer.Create<ParsedRowResult<TestRecord>>(
-                    row =>
-                    {
-                        row.Success.Should().BeTrue();
-
-                        TestRecord expected = this.Expected[row.LineNumber - 2];
-
-                        row.Result.Boolean1.Should().Be(expected.Boolean1);
-                        row.Result.Boolean2.Should().Be(expected.Boolean2);
-                    },
-                    error =>
-                    {
-                        Assert.Fail($"Unexpected exception raised: {error.ToString()}");
-                    },
-                    () => { }));
-
-            parser.ParseStream(this.CreateStream());
+            rows.Should().HaveCount(2);
+            rows.Should().OnlyContain(r => r.Success);
+            rows[0].Result.Should().BeEquivalentTo(new TestRecord { Boolean1 = true, Boolean2 = false });
+            rows[1].Result.Should().BeEquivalentTo(new TestRecord { Boolean1 = false, Boolean2 = true });
         }
 
         public class TestRecord

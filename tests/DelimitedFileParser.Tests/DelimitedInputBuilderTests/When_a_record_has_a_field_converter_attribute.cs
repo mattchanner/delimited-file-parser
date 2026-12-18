@@ -1,15 +1,15 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
     using System;
-
-    using FluentAssertions;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Builder;
     using DelimitedFileParser.FieldConverters;
-    
+    using FluentAssertions;
+    using Xunit;
+
     public class CustomFieldConverterAttributeTest
     {
+        [Fact]
         public void When_a_record_has_a_field_converter_attribute()
         {
             DelimitedInputBuilder<Record> builder = DelimitedInputBuilder.For<Record>().MapFromAttributes();

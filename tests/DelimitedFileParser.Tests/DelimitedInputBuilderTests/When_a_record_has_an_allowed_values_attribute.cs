@@ -1,21 +1,17 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Builder;
     using DelimitedFileParser.Validation;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class AllowedAttributeBuilderTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_record_has_an_allowed_values_attribute()
         {
-            DelimitedInputBuilder<Record> builder =
-                DelimitedInputBuilder.For<Record>().MapFromAttributes();
+            DelimitedInputBuilder<Record> builder = DelimitedInputBuilder.For<Record>().MapFromAttributes();
 
             var mappings = builder.Mappings();
 
@@ -31,4 +27,3 @@
         }
     }
 }
-

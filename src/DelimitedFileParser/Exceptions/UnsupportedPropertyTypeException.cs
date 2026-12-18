@@ -1,21 +1,28 @@
-﻿namespace DelimitedFileParser
+namespace DelimitedFileParser
 {
     using System;
-
+    using System.Globalization;
     using DelimitedFileParser.Properties;
 
     /// <summary>
     /// An exception that represents an unsupported property type on a record class
     /// </summary>
-    public class UnsupportedPropertyTypeException : Exception
+    public sealed class UnsupportedPropertyTypeException : Exception
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UnsupportedPropertyTypeException"/> class
         /// </summary>
         /// <param name="class">The containing class type definition</param>
         /// <param name="propertyType">The property type</param>
-        public UnsupportedPropertyTypeException(Type @class, Type propertyType) : 
-            base(string.Format(SR.Unsupported_Field_Type_Message, @class.Name, propertyType.Name))
+        public UnsupportedPropertyTypeException(Type @class, Type propertyType)
+            : base(
+                string.Format(
+                    CultureInfo.CurrentCulture,
+                    SR.Unsupported_Field_Type_Message,
+                    @class.Name,
+                    propertyType.Name
+                )
+            )
         {
             this.Class = @class;
             this.PropertyType = propertyType;

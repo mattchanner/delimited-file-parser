@@ -1,55 +1,22 @@
-﻿namespace DelimitedFileParser.Tests.Parsing
+namespace DelimitedFileParser.Tests.Parsing
 {
-    using System.Reactive;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
+    using System.Linq;
     using DelimitedFileParser.Attributes;
-    using DelimitedFileParser.Builder;
-    using DelimitedFileParser.Parser;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
-    public class DelimitedFileWithColumnMappingsTest : 
-        DelimitedInputParserTests<DelimitedFileWithColumnMappingsTest.ExampleRecord>
+    public class DelimitedFileWithColumnMappingsTest
     {
-        public override ExampleRecord[] Expected => new[]
-            {
-                new ExampleRecord { Number = 12.345m },
-                new ExampleRecord { Number = -3.1412m }
-            };
-
-        public override string Csv => "Decimal Column\n12.345\n-3.1412";
-
-        [TestMethod]
+        [Fact]
         public void With_a_valid_csv_using_column_name_mappings()
         {
-            IDelimitedFileParser<ExampleRecord> parser =
-                DelimitedInputBuilder
-                    .For<ExampleRecord>()
-                    .MapFromAttributes()
-                    .Build();
+            var rows = ParserTestHelpers.ParseAll<ExampleRecord>("Decimal Column\n12.345\n-3.1412");
 
-            parser.RowParsed.Subscribe(
-                Observer.Create<ParsedRowResult<ExampleRecord>>(
-                    row =>
-                        {
-                            row.Success.Should().BeTrue();
-
-                            ExampleRecord expected = this.Expected[row.LineNumber - 2];
-
-                            row.Result.Number.Should().Be(expected.Number);
-                        },
-                    error =>
-                        {
-                            Assert.Fail($"Unexpected exception raised: {error.ToString()}");
-                        },
-                    () => { }));
-
-            parser.ParseStream(this.CreateStream());
+            rows.Should().OnlyContain(r => r.Success);
+            rows.Select(r => r.Result.Number).Should().Equal(12.345m, -3.1412m);
         }
-    
+
+        [Culture("")]
         public class ExampleRecord
         {
             [RequiredField]

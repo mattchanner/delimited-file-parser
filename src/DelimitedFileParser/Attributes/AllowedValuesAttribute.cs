@@ -1,11 +1,13 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
+    using System;
     using DelimitedFileParser.Validation;
 
     /// <summary>
-    /// A validator attribute that validates the value of a field is within a given range of values
+    /// A validator attribute that constrains the value of a field to a list of permitted values (compared case-insensitively)
     /// </summary>
-    public class AllowedValuesAttribute : ValidatorAttribute
+    [AttributeUsage(AttributeTargets.Property)]
+    public sealed class AllowedValuesAttribute : ValidatorAttribute
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="AllowedValuesAttribute"/> class.
@@ -21,8 +23,8 @@
         /// </summary>
         public string[] AllowedValues { get; }
 
-        /// <inheritdoc cref="ValidatorAttribute.CreateValidator"/>
-        internal override IFieldValidator CreateValidator()
+        /// <inheritdoc />
+        public override IFieldValidator CreateValidator()
         {
             return new AllowedValuesFieldValidator(this.AllowedValues);
         }

@@ -1,18 +1,14 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
     using System.Globalization;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
     using DelimitedFileParser.Tests.Utilities;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class DateTimeConverterUSLocaleUKFormatterTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_datetime_converter_uses_an_supplied_formatter()
         {
             CultureInfo culture = CultureInfo.CreateSpecificCulture("en-US");

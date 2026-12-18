@@ -1,20 +1,18 @@
-﻿namespace DelimitedFileParser.FieldConverters
+namespace DelimitedFileParser.FieldConverters
 {
     using System;
-    using System.Linq;
+    using System.Globalization;
 
     /// <summary>
-    /// A field converter for strings. Essentially a NoOp as no parsing or conversion is made on the source value
+    /// A field converter for strings. No conversion is made on the source value.
     /// </summary>
-    public class StringConverter : IFieldConverter
+    internal sealed class StringConverter : IFieldConverter
     {
-        /// <inheritdoc cref="IFieldConverter.Type" />>
+        /// <inheritdoc />
         public Type Type => typeof(string);
 
-        /// <inheritdoc cref="IFieldConverter.ConvertField" />>
-        public ConversionResult ConvertField(string fieldValue)
-        {
-            return ConversionResult.Ok(fieldValue, fieldValue);
-        }
+        /// <inheritdoc />
+        public ConversionResult ConvertField(string? fieldValue, CultureInfo? culture = null) =>
+            ConversionResult.Ok(fieldValue, fieldValue);
     }
 }

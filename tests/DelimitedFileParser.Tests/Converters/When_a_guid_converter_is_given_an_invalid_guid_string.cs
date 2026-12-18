@@ -1,15 +1,12 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class GuidConverterNegativeTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_guid_converter_is_given_an_invalid_guid_string()
         {
             var result = new GuidConverter(false).ConvertField("not a guid");

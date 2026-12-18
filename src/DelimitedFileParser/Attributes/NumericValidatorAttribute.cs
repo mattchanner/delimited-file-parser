@@ -1,21 +1,23 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
+    using System;
     using DelimitedFileParser.Validation;
 
     /// <summary>
     /// A field validator attribute to restrict a number to a valid range
     /// </summary>
-    public class NumericValidatorAttribute : ValidatorAttribute
+    [AttributeUsage(AttributeTargets.Property)]
+    public sealed class NumericValidatorAttribute : ValidatorAttribute
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NumericValidatorAttribute"/> class.
         /// </summary>
-        /// <param name="minValue">The minimum value to use</param>
-        /// <param name="maxValue">The maximum value to use</param>
+        /// <param name="minValue">The minimum permitted value, or <see cref="double.NaN"/> for no minimum</param>
+        /// <param name="maxValue">The maximum permitted value, or <see cref="double.NaN"/> for no maximum</param>
         public NumericValidatorAttribute(double minValue = double.NaN, double maxValue = double.NaN)
         {
-            this.MinValue = double.IsNaN(minValue) ? (decimal?)null : (decimal)minValue;
-            this.MaxValue = double.IsNaN(maxValue) ? (decimal?)null : (decimal)maxValue;
+            this.MinValue = double.IsNaN(minValue) ? null : (decimal)minValue;
+            this.MaxValue = double.IsNaN(maxValue) ? null : (decimal)maxValue;
         }
 
         /// <summary>
@@ -28,11 +30,8 @@
         /// </summary>
         public decimal? MaxValue { get; }
 
-        /// <summary>
-        /// Creates the field validator used for applying the validation constraint
-        /// </summary>
-        /// <returns>The field validator to use for validation</returns>
-        internal override IFieldValidator CreateValidator()
+        /// <inheritdoc />
+        public override IFieldValidator CreateValidator()
         {
             return new NumericFieldValidator(this.MinValue, this.MaxValue);
         }

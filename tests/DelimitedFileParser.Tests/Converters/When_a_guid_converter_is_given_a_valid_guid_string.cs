@@ -1,17 +1,13 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
     using System;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class GuidConverterPositiveTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_guid_converter_is_given_a_valid_guid_string()
         {
             Guid source = Guid.NewGuid();

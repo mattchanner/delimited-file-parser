@@ -1,4 +1,4 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
     using System;
 
@@ -6,7 +6,5 @@
     /// A property level attribute used for marking a field as required
     /// </summary>
     [AttributeUsage(AttributeTargets.Property)]
-    public class RequiredFieldAttribute : Attribute
-    {
-    }
+    public sealed class RequiredFieldAttribute : Attribute { }
 }
