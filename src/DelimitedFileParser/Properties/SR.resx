@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -158,5 +158,29 @@
   </data>
   <data name="Unsupported_Field_Type_Message" xml:space="preserve">
     <value>The record type {0} has an unsupported property type of {1}.</value>
+  </data>
+  <data name="Header_Row_Missing" xml:space="preserve">
+    <value>The input does not contain a header row.</value>
+  </data>
+  <data name="Header_Row_No_Mapped_Columns" xml:space="preserve">
+    <value>The header row does not contain any of the expected columns: {0}.</value>
+  </data>
+  <data name="Header_Row_Missing_Required_Columns" xml:space="preserve">
+    <value>The header row is missing the required columns: {0}.</value>
+  </data>
+  <data name="Header_Row_Duplicate_Columns" xml:space="preserve">
+    <value>The header row contains duplicate columns: {0}.</value>
+  </data>
+  <data name="Unterminated_Quoted_Field" xml:space="preserve">
+    <value>The record starting on line {0} contains a quoted field that is never closed.</value>
+  </data>
+  <data name="Duplicate_Column_Name" xml:space="preserve">
+    <value>The record type {0} maps more than one property to the column '{1}'.</value>
+  </data>
+  <data name="No_Mappings_Defined" xml:space="preserve">
+    <value>No property mappings have been defined for {0}. Call MapFromAttributes() before Build().</value>
+  </data>
+  <data name="Invalid_Delimiter" xml:space="preserve">
+    <value>The delimiter and quote characters must differ and cannot be a carriage return or line feed.</value>
   </data>
 </root>

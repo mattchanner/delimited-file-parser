@@ -1,15 +1,12 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class DateTimeConverterNegativeTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_datetime_converter_is_given_an_invalid_date_string()
         {
             var result = new DateTimeConverter(false, "d", null).ConvertField("not a date");

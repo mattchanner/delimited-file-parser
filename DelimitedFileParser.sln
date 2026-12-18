@@ -9,7 +9,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{A3DB4B3E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DelimitedFileParser.Tests", "tests\DelimitedFileParser.Tests\DelimitedFileParser.Tests.csproj", "{EFDBE86F-9753-4E0B-8190-933E6DAD2935}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DelimitedFile", "src\DelimitedFileParser\DelimitedFileParser.csproj", "{40B5ACCE-336B-4A5A-BDDA-71F249562273}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DelimitedFileParser", "src\DelimitedFileParser\DelimitedFileParser.csproj", "{40B5ACCE-336B-4A5A-BDDA-71F249562273}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

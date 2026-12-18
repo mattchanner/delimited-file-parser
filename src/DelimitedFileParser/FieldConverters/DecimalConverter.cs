@@ -1,43 +1,23 @@
-﻿namespace DelimitedFileParser.FieldConverters
+namespace DelimitedFileParser.FieldConverters
 {
-    using System;
     using System.Globalization;
-
     using DelimitedFileParser.Properties;
 
     /// <summary>
-    /// A decimal converter
+    /// A field converter for decimals
     /// </summary>
-    internal class DecimalConverter : IFieldConverter
+    internal sealed class DecimalConverter(bool isNullable) : ValueTypeConverter<decimal>(isNullable)
     {
-        private readonly bool isNullable;
+        /// <inheritdoc />
+        protected override bool TryConvert(string value, CultureInfo culture, out decimal result) =>
+            decimal.TryParse(
+                value,
+                NumberStyles.Float | NumberStyles.AllowThousands | NumberStyles.AllowCurrencySymbol,
+                culture,
+                out result
+            );
 
-        public DecimalConverter(bool isNullable)
-        {
-            this.isNullable = isNullable;
-        }
-
-        /// <inheritdoc cref="IFieldConverter.Type" />>
-        public Type Type => isNullable ? typeof(decimal?) : typeof(decimal);
-
-        /// <inheritdoc cref="IFieldConverter.ConvertField" />>
-        public ConversionResult ConvertField(string fieldValue)
-        {
-            decimal result;
-
-            if (this.isNullable && string.IsNullOrEmpty(fieldValue))
-                return ConversionResult.Ok(fieldValue, null);
-
-            if (decimal.TryParse(
-                fieldValue,
-                NumberStyles.Float | NumberStyles.AllowCurrencySymbol,
-                CultureInfo.CurrentUICulture,
-                out result))
-            {
-                return ConversionResult.Ok(fieldValue, result);
-            }
-
-            return ConversionResult.Fail(fieldValue, string.Format(SR.Decimal_Conversion_Failed, fieldValue));
-        }
+        /// <inheritdoc />
+        protected override string FormatError(string value) => Message(SR.Decimal_Conversion_Failed, value);
     }
 }

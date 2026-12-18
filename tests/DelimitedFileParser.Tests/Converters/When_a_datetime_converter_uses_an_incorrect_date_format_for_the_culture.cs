@@ -1,18 +1,14 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
     using System.Globalization;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
     using DelimitedFileParser.Tests.Utilities;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class DateTimeConverterUSLocaleTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_datetime_converter_uses_an_incorrect_date_format_for_the_culture()
         {
             CultureInfo culture = CultureInfo.CreateSpecificCulture("en-US");
@@ -20,7 +16,7 @@
             var dateFormat = new DateTimeFormatInfo();
             dateFormat.FullDateTimePattern = "dddd, mmmm dd, yyyy h:mm:ss tt";
             dateFormat.ShortDatePattern = "MM/dd/yyyy";
-            
+
             culture.DateTimeFormat = dateFormat;
 
             using (new LocaleSwitcher(culture))

@@ -1,14 +1,13 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
-    using FluentAssertions;
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Builder;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class ColumnNameAttributeTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_record_has_a_custom_column_name()
         {
             var mappings = DelimitedInputBuilder.For<Record>().MapFromAttributes().Mappings();

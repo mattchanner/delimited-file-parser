@@ -1,37 +1,33 @@
-﻿namespace DelimitedFileParser.Tests.Parsing
+namespace DelimitedFileParser.Tests.Parsing
 {
-    using System.IO;
-    using System.Reactive;
-    using System.Reactive.Linq;
-    using System.Text;
-
     using FluentAssertions;
+    using Xunit;
 
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-    using DelimitedFileParser.Builder;
-    using DelimitedFileParser.Parser;
-
-    [TestClass]
     public class CsvWithBlankEntriesTest
     {
-        [TestMethod]
+        [Fact]
         public void With_a_csv_file_containing_blanks()
         {
-            string csv = "A,B,C,D\n,,c,\n";
+            var rows = ParserTestHelpers.ParseAll<Record>("A,B,C,D\n,,c,\n");
 
-            var parser = DelimitedInputBuilder.For<Record>().MapFromAttributes().Build();
-            parser.RowParsed.Subscribe(Observer.Create<ParsedRowResult<Record>>(result =>
-                {
-                    result.Result.A.Should().BeNullOrEmpty();
-                    result.Result.B.Should().BeNullOrEmpty();
-                    result.Result.C.Should().Be("c");
-                    result.Result.D.Should().BeNullOrEmpty();
-                }));
-            parser.ParseStream(new MemoryStream(Encoding.UTF8.GetBytes(csv)));
+            rows.Should().ContainSingle();
+            rows[0].Result.A.Should().BeEmpty();
+            rows[0].Result.B.Should().BeEmpty();
+            rows[0].Result.C.Should().Be("c");
+            rows[0].Result.D.Should().BeEmpty();
         }
 
-        internal class Record
+        [Fact]
+        public void With_blank_lines_between_rows_they_are_skipped_but_counted()
+        {
+            var rows = ParserTestHelpers.ParseAll<Record>("\r\nA,B\r\n\r\n1,2\r\n\r\n3,4\r\n");
+
+            rows.Should().HaveCount(2);
+            rows[0].LineNumber.Should().Be(4);
+            rows[1].LineNumber.Should().Be(6);
+        }
+
+        public class Record
         {
             public string A { get; set; }
 
