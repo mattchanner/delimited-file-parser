@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src/DelimitedFileParser/bin/Release/net10.0",
+          "files": [
+            "DelimitedFileParser.dll"
+          ]
+        }
+      ],
+      "dest": "api",
+      "filter": "filterConfig.yml",
+      "enumSortOrder": "declaringOrder"
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.{md,yml}"
+        ],
+        "exclude": [
+          "_site/**",
+          "template/**",
+          "superpowers/**",
+          "filterConfig.yml"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "logo.svg"
+        ],
+        "src": "../logo",
+        "dest": "images"
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
+    "globalMetadata": {
+      "_appName": "DelimitedFileParser",
+      "_appTitle": "DelimitedFileParser",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/logo.svg",
+      "_appFooter": "DelimitedFileParser is MIT licensed. <a href=\"https://github.com/mattchanner/delimited-file-parser\">Source on GitHub</a>",
+      "_enableSearch": true,
+      "_disableNextArticle": false,
+      "pdf": false
+    },
+    "sitemap": {
+      "baseUrl": "https://mattchanner.github.io/delimited-file-parser/docs/"
+    }
+  }
+}

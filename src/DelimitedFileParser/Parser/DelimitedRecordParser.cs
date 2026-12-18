@@ -52,14 +52,14 @@ namespace DelimitedFileParser.Parser
         public IEnumerable<ParsedRowResult<T>> Parse(TextReader reader)
         {
             ArgumentNullException.ThrowIfNull(reader);
-            return this.ParseCore(reader, disposeReader: false);
+            return this.ParseCore(reader);
         }
 
         /// <inheritdoc />
         public IEnumerable<ParsedRowResult<T>> Parse(Stream stream, Encoding? encoding = null)
         {
             ArgumentNullException.ThrowIfNull(stream);
-            return this.ParseCore(CreateReader(stream, encoding), disposeReader: true);
+            return this.ParseStreamCore(stream, encoding);
         }
 
         /// <inheritdoc />
@@ -69,7 +69,7 @@ namespace DelimitedFileParser.Parser
         )
         {
             ArgumentNullException.ThrowIfNull(reader);
-            return this.ParseCoreAsync(reader, disposeReader: false, cancellationToken);
+            return this.ParseCoreAsync(reader, cancellationToken);
         }
 
         /// <inheritdoc />
@@ -80,7 +80,7 @@ namespace DelimitedFileParser.Parser
         )
         {
             ArgumentNullException.ThrowIfNull(stream);
-            return this.ParseCoreAsync(CreateReader(stream, encoding), disposeReader: true, cancellationToken);
+            return this.ParseStreamCoreAsync(stream, encoding, cancellationToken);
         }
 
         /// <inheritdoc />
@@ -107,64 +107,70 @@ namespace DelimitedFileParser.Parser
                 leaveOpen: true
             );
 
-        private IEnumerable<ParsedRowResult<T>> ParseCore(TextReader reader, bool disposeReader)
+        // The reader is created when enumeration starts, not when Parse is called, so each enumeration gets its own
+        private IEnumerable<ParsedRowResult<T>> ParseStreamCore(Stream stream, Encoding? encoding)
         {
-            try
+            using StreamReader reader = CreateReader(stream, encoding);
+
+            foreach (ParsedRowResult<T> row in this.ParseCore(reader))
             {
-                var session = new ParseSession(this);
-                char[] buffer = new char[BufferSize];
-                int read;
-
-                do
-                {
-                    read = reader.Read(buffer, 0, buffer.Length);
-                    session.Feed(buffer.AsSpan(0, read), endOfInput: read == 0);
-
-                    while (session.TryGetNext(out ParsedRowResult<T>? row))
-                    {
-                        yield return row;
-                    }
-                } while (read > 0);
+                yield return row;
             }
-            finally
+        }
+
+        private async IAsyncEnumerable<ParsedRowResult<T>> ParseStreamCoreAsync(
+            Stream stream,
+            Encoding? encoding,
+            [EnumeratorCancellation] CancellationToken cancellationToken
+        )
+        {
+            using StreamReader reader = CreateReader(stream, encoding);
+
+            await foreach (
+                ParsedRowResult<T> row in this.ParseCoreAsync(reader, cancellationToken).ConfigureAwait(false)
+            )
             {
-                if (disposeReader)
+                yield return row;
+            }
+        }
+
+        private IEnumerable<ParsedRowResult<T>> ParseCore(TextReader reader)
+        {
+            var session = new ParseSession(this);
+            char[] buffer = new char[BufferSize];
+            int read;
+
+            do
+            {
+                read = reader.Read(buffer, 0, buffer.Length);
+                session.Feed(buffer.AsSpan(0, read), endOfInput: read == 0);
+
+                while (session.TryGetNext(out ParsedRowResult<T>? row))
                 {
-                    reader.Dispose();
+                    yield return row;
                 }
-            }
+            } while (read > 0);
         }
 
         private async IAsyncEnumerable<ParsedRowResult<T>> ParseCoreAsync(
             TextReader reader,
-            bool disposeReader,
             [EnumeratorCancellation] CancellationToken cancellationToken
         )
         {
-            try
-            {
-                var session = new ParseSession(this);
-                char[] buffer = new char[BufferSize];
-                int read;
+            var session = new ParseSession(this);
+            char[] buffer = new char[BufferSize];
+            int read;
 
-                do
-                {
-                    read = await reader.ReadAsync(buffer.AsMemory(), cancellationToken).ConfigureAwait(false);
-                    session.Feed(buffer.AsSpan(0, read), endOfInput: read == 0);
-
-                    while (session.TryGetNext(out ParsedRowResult<T>? row))
-                    {
-                        yield return row;
-                    }
-                } while (read > 0);
-            }
-            finally
+            do
             {
-                if (disposeReader)
+                read = await reader.ReadAsync(buffer.AsMemory(), cancellationToken).ConfigureAwait(false);
+                session.Feed(buffer.AsSpan(0, read), endOfInput: read == 0);
+
+                while (session.TryGetNext(out ParsedRowResult<T>? row))
                 {
-                    reader.Dispose();
+                    yield return row;
                 }
-            }
+            } while (read > 0);
         }
 
         private string QuoteIfNeeded(string value)

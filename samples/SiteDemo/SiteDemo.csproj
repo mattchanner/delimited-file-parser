@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Produces demo.json for the website's "Try it" section by running the real parser over the sample files. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The record classes are compiled and also embedded, so the page shows exactly the code that ran. -->
+    <EmbeddedResource Include="Records\*.cs" LogicalName="Records.%(Filename).cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DelimitedFileParser\DelimitedFileParser.csproj" />
+  </ItemGroup>
+</Project>
