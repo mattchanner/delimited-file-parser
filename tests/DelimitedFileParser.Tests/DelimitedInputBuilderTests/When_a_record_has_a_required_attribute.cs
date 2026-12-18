@@ -1,20 +1,16 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Builder;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class RequiredFieldAttributeTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_record_has_a_required_attribute()
         {
-            DelimitedInputBuilder<Record> builder =
-                DelimitedInputBuilder.For<Record>().MapFromAttributes();
+            DelimitedInputBuilder<Record> builder = DelimitedInputBuilder.For<Record>().MapFromAttributes();
 
             var mappings = builder.Mappings();
 

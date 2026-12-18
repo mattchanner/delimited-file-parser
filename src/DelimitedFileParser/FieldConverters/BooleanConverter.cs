@@ -1,54 +1,38 @@
-﻿namespace DelimitedFileParser.FieldConverters
+namespace DelimitedFileParser.FieldConverters
 {
     using System;
-
+    using System.Globalization;
     using DelimitedFileParser.Properties;
 
     /// <summary>
-    /// A boolean field converter
+    /// A boolean field converter accepting true/false and yes/no (case-insensitive)
     /// </summary>
-    public class BooleanConverter : IFieldConverter
+    internal sealed class BooleanConverter(bool isNullable) : ValueTypeConverter<bool>(isNullable)
     {
-        private const string YesString = "Yes";
-
-        private const string NoString = "No";
-
-        private readonly bool isNullable;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="BooleanConverter"/> class
-        /// </summary>
-        /// <param name="isNullable">A value indicating whether the converter is for nullable types</param>
-        public BooleanConverter(bool isNullable)
+        /// <inheritdoc />
+        protected override bool TryConvert(string value, CultureInfo culture, out bool result)
         {
-            this.isNullable = isNullable;
+            if (bool.TryParse(value, out result))
+            {
+                return true;
+            }
+
+            if (value.Equals("Yes", StringComparison.OrdinalIgnoreCase))
+            {
+                result = true;
+                return true;
+            }
+
+            if (value.Equals("No", StringComparison.OrdinalIgnoreCase))
+            {
+                result = false;
+                return true;
+            }
+
+            return false;
         }
 
-        /// <inheritdoc cref="IFieldConverter.Type" />>
-        public Type Type => isNullable ? typeof(bool?) : typeof(bool);
-
-        /// <inheritdoc cref="IFieldConverter.ConvertField" />>
-        public ConversionResult ConvertField(string fieldValue)
-        {
-            bool result;
-
-            if (isNullable && string.IsNullOrEmpty(fieldValue))
-                return ConversionResult.Ok(fieldValue, null);
-
-            fieldValue = fieldValue.Trim();
-
-            // Test for True / False using standard parsing operations
-            if (bool.TryParse(fieldValue, out result))
-                return ConversionResult.Ok(fieldValue, result);
-
-            // Special case: check for Yes/No
-            if (YesString.Equals(fieldValue, StringComparison.OrdinalIgnoreCase))
-                return ConversionResult.Ok(fieldValue, true);
-
-            if (NoString.Equals(fieldValue, StringComparison.OrdinalIgnoreCase))
-                return ConversionResult.Ok(fieldValue, false);
-
-            return ConversionResult.Fail(fieldValue, string.Format(SR.Boolean_Conversion_Failed, fieldValue));
-        }
+        /// <inheritdoc />
+        protected override string FormatError(string value) => Message(SR.Boolean_Conversion_Failed, value);
     }
 }

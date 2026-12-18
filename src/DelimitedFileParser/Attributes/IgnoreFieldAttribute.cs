@@ -1,4 +1,4 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
     using System;
 
@@ -6,7 +6,5 @@
     /// An attribute used on a property to mark it as ignored for parsing
     /// </summary>
     [AttributeUsage(AttributeTargets.Property)]
-    public class IgnoreFieldAttribute : Attribute
-    {
-    }
+    public sealed class IgnoreFieldAttribute : Attribute { }
 }

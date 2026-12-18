@@ -1,19 +1,15 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Builder;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class NullableDoubleConverterTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_record_has_a_nullable_double_property()
         {
-            DelimitedInputBuilder<Record> builder =
-                DelimitedInputBuilder.For<Record>().MapFromAttributes();
+            DelimitedInputBuilder<Record> builder = DelimitedInputBuilder.For<Record>().MapFromAttributes();
 
             var mappings = builder.Mappings();
 

@@ -1,4 +1,4 @@
-﻿namespace DelimitedFileParser.Tests.Utilities
+namespace DelimitedFileParser.Tests.Utilities
 {
     using System;
     using System.Globalization;

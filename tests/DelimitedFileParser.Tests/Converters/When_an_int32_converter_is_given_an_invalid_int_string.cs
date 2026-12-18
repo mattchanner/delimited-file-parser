@@ -1,15 +1,12 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.FieldConverters;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class Int32FieldConverterNegativeTest
     {
-        [TestMethod]
+        [Fact]
         public void When_an_int32_converter_is_given_an_invalid_int_string()
         {
             var result = new IntegerConverter(false).ConvertField("not an int32");

@@ -1,18 +1,16 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Builder;
+    using Xunit;
 
-    [TestClass]
     public class UnsupportedPropertyTypeExceptionTest
     {
-        [TestMethod, ExpectedException(typeof(UnsupportedPropertyTypeException))]
+        [Fact]
         public void When_a_record_has_an_unsupported_property_type()
         {
             DelimitedInputBuilder<UnsupportedProperty> builder = DelimitedInputBuilder.For<UnsupportedProperty>();
 
-            builder.MapFromAttributes();
+            Assert.Throws<UnsupportedPropertyTypeException>(() => builder.MapFromAttributes());
         }
 
         public class UnsupportedProperty

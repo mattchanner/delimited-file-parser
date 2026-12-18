@@ -1,4 +1,4 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
     using System;
 
@@ -6,7 +6,7 @@
     /// A property level attribute used for mapping a record property to a column in a file
     /// </summary>
     [AttributeUsage(AttributeTargets.Property)]
-    public class ColumnNameAttribute : Attribute
+    public sealed class ColumnNameAttribute : Attribute
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ColumnNameAttribute"/> class.

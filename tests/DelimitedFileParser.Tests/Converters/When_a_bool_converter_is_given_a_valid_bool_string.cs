@@ -1,13 +1,12 @@
-﻿namespace DelimitedFileParser.Tests.Converters
+namespace DelimitedFileParser.Tests.Converters
 {
-    using FluentAssertions;
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
     using DelimitedFileParser.FieldConverters;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class BooleanConverterPositiveTest
     {
-        [TestMethod]
+        [Fact]
         public void When_a_bool_converter_is_given_a_valid_bool_string()
         {
             var result = new BooleanConverter(false).ConvertField(bool.TrueString);

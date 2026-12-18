@@ -1,19 +1,16 @@
-﻿namespace DelimitedFileParser.Validation
+namespace DelimitedFileParser.Validation
 {
     using System.Collections.Generic;
-
-    using DelimitedFileParser.Builder;
+    using System.Globalization;
     using DelimitedFileParser.FieldConverters;
     using DelimitedFileParser.Properties;
 
     /// <summary>
     /// A field validator, used for validating numeric ranges
     /// </summary>
-    internal class NumericFieldValidator : IFieldValidator
+    internal sealed class NumericFieldValidator : IFieldValidator
     {
-        internal readonly decimal? MinValue;
-
-        internal readonly decimal? MaxValue;
+        private static readonly DecimalConverter Converter = new(isNullable: true);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NumericFieldValidator"/> class.
@@ -26,28 +23,49 @@
             this.MaxValue = maxValue;
         }
 
-        /// <inheritdoc cref="IFieldValidator.Validate"/>
-        public bool Validate(string fieldValue, PropertyMapping property, ICollection<string> errorCollector)
+        /// <summary> Gets the minimum permitted value </summary>
+        public decimal? MinValue { get; }
+
+        /// <summary> Gets the maximum permitted value </summary>
+        public decimal? MaxValue { get; }
+
+        /// <inheritdoc />
+        public bool Validate(string fieldValue, FieldValidationContext context, ICollection<string> errorCollector)
         {
-            DecimalConverter decimalConverter = new DecimalConverter(true);
-            var result = decimalConverter.ConvertField(fieldValue);
+            ConversionResult result = Converter.ConvertField(fieldValue, context.Culture);
+
+            // Values that are not numbers are reported by the property's converter, not here
+            if (!result.Success || result.Result is not decimal value)
+            {
+                return true;
+            }
 
             bool valid = true;
 
-            if (result.Success && result.Result != null)
+            if (value < this.MinValue)
             {
-                decimal decimalValue = (decimal)result.Result;
-                if (this.MinValue != null && decimalValue < this.MinValue)
-                {
-                    errorCollector.Add(string.Format(SR.Decimal_Value_Too_Small, property.ColumnName, this.MinValue));
-                    valid = false;
-                }
+                errorCollector.Add(
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        SR.Decimal_Value_Too_Small,
+                        context.ColumnName,
+                        this.MinValue
+                    )
+                );
+                valid = false;
+            }
 
-                if (this.MaxValue != null && decimalValue > this.MaxValue)
-                {
-                    errorCollector.Add(string.Format(SR.Decimal_Value_Too_Large, property.ColumnName, this.MinValue));
-                    valid = false;
-                }
+            if (value > this.MaxValue)
+            {
+                errorCollector.Add(
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        SR.Decimal_Value_Too_Large,
+                        context.ColumnName,
+                        this.MaxValue
+                    )
+                );
+                valid = false;
             }
 
             return valid;

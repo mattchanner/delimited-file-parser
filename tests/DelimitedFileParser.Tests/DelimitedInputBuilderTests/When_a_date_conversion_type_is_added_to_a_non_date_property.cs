@@ -1,18 +1,17 @@
-﻿namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
+namespace DelimitedFileParser.Tests.DelimitedInputBuilderTests
 {
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Builder;
+    using Xunit;
 
-    [TestClass]
     public class InvalidConversionTypeExceptionTests
     {
-        [TestMethod]
-        [ExpectedException(typeof(InvalidConversionTypeException))]
+        [Fact]
         public void When_a_date_conversion_type_is_added_to_a_non_date_property()
         {
-            DelimitedInputBuilder.For<ConversionTestClass>().MapFromAttributes();
+            Assert.Throws<InvalidConversionTypeException>(() =>
+                DelimitedInputBuilder.For<ConversionTestClass>().MapFromAttributes()
+            );
         }
 
         public class ConversionTestClass
