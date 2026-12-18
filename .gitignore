@@ -250,3 +250,11 @@ paket-files/
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+# Website: DocFX output and generated files (built by the Website workflow)
+docs/_site/
+docs/api/*.yml
+docs/api/.manifest
+/_site/
+site/demo-data.js
+site/assets/logo.svg

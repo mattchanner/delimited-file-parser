@@ -4,12 +4,23 @@
   "tools": {
     "csharpier": {
       "version": "1.4.3",
-      "commands": ["csharpier"],
+      "commands": [
+        "csharpier"
+      ],
       "rollForward": false
     },
     "husky": {
       "version": "0.9.1",
-      "commands": ["husky"],
+      "commands": [
+        "husky"
+      ],
+      "rollForward": false
+    },
+    "docfx": {
+      "version": "2.82.0",
+      "commands": [
+        "docfx"
+      ],
       "rollForward": false
     }
   }
