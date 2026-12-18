@@ -1,79 +1,52 @@
-﻿namespace DelimitedFileParser.FieldConverters
+namespace DelimitedFileParser.FieldConverters
 {
     using System;
     using System.Globalization;
-
     using DelimitedFileParser.Properties;
 
     /// <summary>
-    /// Represents a <see cref="IFieldConverter"/> used for parsing dates and date times of various formats, 
-    /// leaning heavily on the framework for handling the actual parsing
+    /// Represents a <see cref="IFieldConverter"/> used for parsing dates and date times, either with the
+    /// culture's standard formats or with an exact format string
     /// </summary>
-    internal class DateTimeConverter : IFieldConverter
+    /// <param name="isNullable">A value indicating whether the converter is mapping to a nullable type</param>
+    /// <param name="format">The exact format to parse, or null to use the culture's standard formats</param>
+    /// <param name="displayFormat">The format to display when reporting issues</param>
+    /// <param name="dateOnly">When true, any time component is discarded</param>
+    internal sealed class DateTimeConverter(
+        bool isNullable,
+        string? format,
+        string? displayFormat,
+        bool dateOnly = false
+    ) : ValueTypeConverter<DateTime>(isNullable)
     {
-        private readonly bool isNullable;
+        /// <summary> Gets the format to use when parsing dates </summary>
+        public string? Format { get; } = format;
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DateTimeConverter"/> class.
-        /// </summary>
-        /// <param name="isNullable">A value indicating whether the converter is mapping to a nullable type</param>
-        /// <param name="format">The format to parse</param>
-        /// <param name="displayFormat">The format to display when reporting issues</param>
-        public DateTimeConverter(bool isNullable, string format, string displayFormat)
+        /// <summary> Gets the format to display when reporting issues </summary>
+        public string? DisplayFormat { get; } = displayFormat;
+
+        /// <summary> Gets a value indicating whether the time component is discarded </summary>
+        public bool DateOnly { get; } = dateOnly;
+
+        /// <inheritdoc />
+        protected override bool TryConvert(string value, CultureInfo culture, out DateTime result)
         {
-            this.isNullable = isNullable;
-            this.Format = format;
-            this.DisplayFormat = displayFormat;
-        }
+            bool parsed = string.IsNullOrEmpty(this.Format)
+                ? DateTime.TryParse(value, culture, DateTimeStyles.AssumeLocal, out result)
+                : DateTime.TryParseExact(value, this.Format, culture, DateTimeStyles.AssumeLocal, out result);
 
-        /// <inheritdoc cref="IFieldConverter.Type" />>
-        public Type Type => isNullable ? typeof(DateTime?) : typeof(DateTime);
-
-        /// <summary>
-        /// Gets the format to use when parsing dates
-        /// </summary>
-        public string Format { get; }
-
-        /// <summary>
-        /// Gets the format to display when reporting issues
-        /// </summary>
-        public string DisplayFormat { get; }
-
-        /// <inheritdoc cref="IFieldConverter.ConvertField" />>
-        public ConversionResult ConvertField(string fieldValue)
-        {
-            DateTime result;
-
-            if (this.isNullable && string.IsNullOrEmpty(fieldValue))
-                return ConversionResult.Ok(fieldValue, null);
-
-            if (string.IsNullOrEmpty(this.Format))
+            if (parsed && this.DateOnly)
             {
-                if (DateTime.TryParse(fieldValue, CultureInfo.CurrentUICulture, DateTimeStyles.AssumeLocal, out result))
-                {
-                    return ConversionResult.Ok(fieldValue, result);
-                }
-
-                return ConversionResult.Fail(
-                    fieldValue,
-                    string.Format(SR.DateTime_Conversion_Failed_With_Standard_Format, fieldValue));
+                result = result.Date;
             }
 
-            if (DateTime.TryParseExact(
-                fieldValue,
-                this.Format,
-                CultureInfo.CurrentUICulture,
-                DateTimeStyles.AssumeLocal,
-                out result))
-            {
-                return ConversionResult.Ok(fieldValue, result);
-            }
-
-            string formatToShow = string.IsNullOrEmpty(this.DisplayFormat) ? this.Format : this.DisplayFormat;
-
-            return ConversionResult.Fail(
-                fieldValue,
-                string.Format(SR.DateTime_Conversion_Failed_With_Custom_Format, formatToShow, fieldValue));
+            return parsed;
         }
+
+        /// <inheritdoc />
+        protected override string FormatError(string value) =>
+            string.IsNullOrEmpty(this.Format)
+                ? Message(SR.DateTime_Conversion_Failed_With_Standard_Format, value)
+                : Message(SR.DateTime_Conversion_Failed_With_Custom_Format, this.DisplayFormat ?? this.Format, value);
     }
 }

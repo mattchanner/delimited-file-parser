@@ -1,52 +1,62 @@
-﻿namespace DelimitedFileParser.Tests.Parsing
+namespace DelimitedFileParser.Tests.Parsing
 {
-    using System.Reactive;
-
+    using System.Linq;
     using FluentAssertions;
+    using Xunit;
 
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-    using DelimitedFileParser.Builder;
-    using DelimitedFileParser.Parser;
-
-    [TestClass]
-    public class DelimitedFileParserWithValidCsv : DelimitedInputParserTests<DelimitedFileParserWithValidCsv.TestRecord>
+    public class DelimitedFileParserWithValidCsv
     {
-        public override string Csv => "IntProperty,StringProperty\r\n1,a string\r\n2,string 2";
+        private const string Csv = "IntProperty,StringProperty\r\n1,a string\r\n2,string 2";
 
-        public override TestRecord[] Expected => new[] 
-        {
-            new TestRecord { IntProperty = 1, StringProperty = "a string" },
-            new TestRecord { IntProperty = 2, StringProperty = "string 2" },
-        };
-
-        [TestMethod]
+        [Fact]
         public void With_a_valid_csv_mapped_to_a_record()
         {
-            IDelimitedFileParser<TestRecord> parser =
-                DelimitedInputBuilder
-                    .For<TestRecord>()
-                    .MapFromAttributes()
-                    .Build();
+            var rows = ParserTestHelpers.ParseAll<TestRecord>(Csv);
 
-            parser.RowParsed.Subscribe(
-                Observer.Create<ParsedRowResult<TestRecord>>(
-                    row =>
-                        {
-                            row.Success.Should().BeTrue();
+            rows.Select(r => r.LineNumber).Should().Equal(2, 3);
+            rows.Should().OnlyContain(r => r.Success);
+            rows.Select(r => r.Result)
+                .Should()
+                .BeEquivalentTo(
+                    new[]
+                    {
+                        new TestRecord { IntProperty = 1, StringProperty = "a string" },
+                        new TestRecord { IntProperty = 2, StringProperty = "string 2" },
+                    },
+                    o => o.WithStrictOrdering()
+                );
+            rows[0].Fields.Should().Contain("IntProperty", "1").And.Contain("StringProperty", "a string");
+        }
 
-                            TestRecord expected = this.Expected[row.LineNumber - 2];
+        [Fact]
+        public void With_a_parser_reused_for_a_second_stream_with_reordered_columns()
+        {
+            var parser = ParserTestHelpers.ParserFor<TestRecord>();
 
-                            row.Result.IntProperty.Should().Be(expected.IntProperty);
-                            row.Result.StringProperty.Should().Be(expected.StringProperty);
-                        },
-                    error =>
-                        {
-                            Assert.Fail($"Unexpected exception raised: {error.ToString()}");
-                        },
-                    () => { }));
+            var first = parser.Parse(ParserTestHelpers.ToStream(Csv)).ToList();
+            var second = parser.Parse(ParserTestHelpers.ToStream("StringProperty,IntProperty\nthird,3\n")).ToList();
 
-            parser.ParseStream(this.CreateStream());
+            first.Should().HaveCount(2);
+            second.Should().ContainSingle();
+            second[0].Result.Should().BeEquivalentTo(new TestRecord { IntProperty = 3, StringProperty = "third" });
+        }
+
+        [Fact]
+        public void With_header_names_in_a_different_case_and_padded_with_whitespace()
+        {
+            var rows = ParserTestHelpers.ParseAll<TestRecord>(" intproperty , STRINGPROPERTY\n5,x");
+
+            rows.Should().ContainSingle().Which.Result.IntProperty.Should().Be(5);
+        }
+
+        [Fact]
+        public void With_a_stream_the_stream_is_left_open()
+        {
+            var stream = ParserTestHelpers.ToStream(Csv);
+
+            ParserTestHelpers.ParserFor<TestRecord>().Parse(stream).ToList();
+
+            stream.CanRead.Should().BeTrue();
         }
 
         public class TestRecord

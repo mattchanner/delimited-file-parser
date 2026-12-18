@@ -1,20 +1,16 @@
-﻿namespace DelimitedFileParser.Attributes
+namespace DelimitedFileParser.Attributes
 {
     using System;
     using System.Text.RegularExpressions;
-
     using DelimitedFileParser.Validation;
 
     /// <summary>
-    /// Represents a validation attribute that applies a regular expression to the field to ensure it meets 
+    /// Represents a validation attribute that applies a regular expression to the field to ensure it meets
     /// the required format
     /// </summary>
     [AttributeUsage(AttributeTargets.Property)]
-    public class RegexValidatorAttribute : ValidatorAttribute
+    public sealed class RegexValidatorAttribute : ValidatorAttribute
     {
-        /// <summary> The regular expression to apply </summary>
-        private readonly Regex regex;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="RegexValidatorAttribute"/> class
         /// </summary>
@@ -23,19 +19,22 @@
         public RegexValidatorAttribute(string pattern, string message)
         {
             this.Message = message;
-            this.regex = new Regex(pattern, RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.IgnorePatternWhitespace);
+            this.RegularExpression = new Regex(
+                pattern,
+                RegexOptions.Compiled | RegexOptions.Singleline | RegexOptions.IgnorePatternWhitespace
+            );
         }
 
         /// <summary> Gets the regular expression </summary>
-        public Regex RegularExpression => this.regex;
+        public Regex RegularExpression { get; }
 
-        /// <summary> The message to report for this regular expression </summary>
+        /// <summary> Gets the message to report when the value does not match </summary>
         public string Message { get; }
 
-        /// <inheritdoc cref="ValidatorAttribute.CreateValidator" />>
-        internal override IFieldValidator CreateValidator()
+        /// <inheritdoc />
+        public override IFieldValidator CreateValidator()
         {
-            return new RegexFieldValidator(this.regex, this.Message);
+            return new RegexFieldValidator(this.RegularExpression, this.Message);
         }
     }
 }

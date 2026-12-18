@@ -1,21 +1,24 @@
-﻿namespace DelimitedFileParser.Validation
+namespace DelimitedFileParser.Validation
 {
     using System.Collections.Generic;
 
-    using DelimitedFileParser.Builder;
-
     /// <summary>
-    /// An interface for classes who can validate the value of a field against a property definition
+    /// Validates the raw text of a field before it is converted to the property type. Implement this interface,
+    /// together with a <see cref="Attributes.ValidatorAttribute"/>, to add custom validation rules.
     /// </summary>
-    internal interface IFieldValidator
+    /// <remarks>
+    /// Validators are only invoked for non-empty field values. Empty values are handled by
+    /// <see cref="Attributes.RequiredFieldAttribute"/>.
+    /// </remarks>
+    public interface IFieldValidator
     {
         /// <summary>
-        /// Validates the field value against the property definition and reports any errors by appending them to the collecting parameter
+        /// Validates the field value and reports any errors by appending them to the error collector
         /// </summary>
-        /// <param name="fieldValue">The field value to validate</param>
-        /// <param name="property">The property to validate against</param>
-        /// <param name="errorCollector">The error collector</param>
-        /// <returns>A value indicating the success of the validation operation</returns>
-        bool Validate(string fieldValue, PropertyMapping property, ICollection<string> errorCollector);
+        /// <param name="fieldValue">The (non-empty) field value to validate</param>
+        /// <param name="context">Details of the column and property being validated</param>
+        /// <param name="errorCollector">The collection to add error messages to</param>
+        /// <returns><c>true</c> if the value is valid, otherwise <c>false</c></returns>
+        bool Validate(string fieldValue, FieldValidationContext context, ICollection<string> errorCollector);
     }
 }

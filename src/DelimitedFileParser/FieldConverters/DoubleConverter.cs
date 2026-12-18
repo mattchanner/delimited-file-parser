@@ -1,44 +1,18 @@
-﻿namespace DelimitedFileParser.FieldConverters
+namespace DelimitedFileParser.FieldConverters
 {
-    using System;
     using System.Globalization;
-
     using DelimitedFileParser.Properties;
 
-    public class DoubleConverter : IFieldConverter
+    /// <summary>
+    /// A field converter for doubles
+    /// </summary>
+    internal sealed class DoubleConverter(bool isNullable) : ValueTypeConverter<double>(isNullable)
     {
-        private readonly bool isNullable;
+        /// <inheritdoc />
+        protected override bool TryConvert(string value, CultureInfo culture, out double result) =>
+            double.TryParse(value, NumberStyles.Float | NumberStyles.AllowThousands, culture, out result);
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DoubleConverter"/> class
-        /// </summary>
-        /// <param name="isNullable">A value indicating whether the converter is for nullable types</param>
-        public DoubleConverter(bool isNullable)
-        {
-            this.isNullable = isNullable;
-        }
-
-        /// <inheritdoc cref="IFieldConverter.Type" />>
-        public Type Type => this.isNullable ? typeof(double?) : typeof(double);
-
-        /// <inheritdoc cref="IFieldConverter.ConvertField" />>
-        public ConversionResult ConvertField(string fieldValue)
-        {
-            double result;
-
-            if (isNullable && string.IsNullOrEmpty(fieldValue))
-                return ConversionResult.Ok(fieldValue, null);
-
-            if (double.TryParse(
-                fieldValue,
-                NumberStyles.Float,
-                CultureInfo.CurrentUICulture,
-                out result))
-            {
-                return ConversionResult.Ok(fieldValue, result);
-            }
-
-            return ConversionResult.Fail(fieldValue, string.Format(SR.Double_Conversion_Failed, fieldValue));
-        }
+        /// <inheritdoc />
+        protected override string FormatError(string value) => Message(SR.Double_Conversion_Failed, value);
     }
 }

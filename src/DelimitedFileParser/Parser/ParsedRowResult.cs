@@ -1,46 +1,51 @@
-﻿namespace DelimitedFileParser.Parser
+namespace DelimitedFileParser.Parser
 {
+    using System;
     using System.Collections.Generic;
 
     /// <summary>
-    /// Represents the result of parsing a single row of data. Class instances contain the original data values that were read as 
-    /// a map to the names of the properties on the type being mapped to, the created instance along with valid data mapped to the relevant
-    /// properties, and a list of field errors in the case where a parse or data error occurred
+    /// Represents the result of parsing a single row of data: the raw field values keyed by property name,
+    /// the created instance with all valid values applied, and any field errors
     /// </summary>
     /// <typeparam name="T">The instance type that is being mapped to</typeparam>
-    public class ParsedRowResult<T>
+    public sealed class ParsedRowResult<T>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ParsedRowResult{T}"/> class
         /// </summary>
-        /// <param name="lineNumber">The line number for this row</param>
-        /// <param name="fields">The source fields that were parsed</param>
-        /// <param name="result">The mapped instance (or partially mapped depending on the success of the parse operation)</param>
+        /// <param name="lineNumber">The line on which this row starts</param>
+        /// <param name="fields">The source fields that were parsed, keyed by property name</param>
+        /// <param name="result">The mapped instance (or partially mapped if errors occurred)</param>
         /// <param name="fieldErrors">The field errors that were encountered</param>
-        public ParsedRowResult(int lineNumber, IDictionary<string, string> fields, T result, IEnumerable<FieldError> fieldErrors)
+        public ParsedRowResult(
+            int lineNumber,
+            IReadOnlyDictionary<string, string> fields,
+            T result,
+            IReadOnlyList<FieldError> fieldErrors
+        )
         {
-            Ensure.IsNotNull(fieldErrors, nameof(fieldErrors));
+            ArgumentNullException.ThrowIfNull(fields);
+            ArgumentNullException.ThrowIfNull(fieldErrors);
 
-            this.Result = result;
             this.LineNumber = lineNumber;
             this.Fields = fields;
-            this.FieldErrors = new List<FieldError>(fieldErrors);
-            this.Success = this.FieldErrors.Count == 0;
+            this.Result = result;
+            this.FieldErrors = fieldErrors;
         }
 
-        /// <summary> Gets the line number for this row </summary>
+        /// <summary> Gets the 1-based line on which this row starts (the header is line 1) </summary>
         public int LineNumber { get; }
 
-        /// <summary> Gets the mapping of field names to field values </summary>
-        public IDictionary<string, string> Fields { get; }
+        /// <summary> Gets the raw field values present in the row, keyed by property name </summary>
+        public IReadOnlyDictionary<string, string> Fields { get; }
 
-        /// <summary> Gets a value indicating whether the result was a success or not </summary>
-        public bool Success { get; }
+        /// <summary> Gets a value indicating whether the row was parsed without errors </summary>
+        public bool Success => this.FieldErrors.Count == 0;
 
         /// <summary> Gets the parsed result </summary>
         public T Result { get; }
 
-        /// <summary> Gets the field errors encountered for this line of the file </summary>
-        public IList<FieldError> FieldErrors { get; }
+        /// <summary> Gets the field errors encountered for this row </summary>
+        public IReadOnlyList<FieldError> FieldErrors { get; }
     }
 }

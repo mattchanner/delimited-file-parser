@@ -1,38 +1,31 @@
-﻿namespace DelimitedFileParser.Tests.Parsing
+namespace DelimitedFileParser.Tests.Parsing
 {
-    using System.IO;
-    using System.Reactive;
-    using System.Text;
-
     using FluentAssertions;
+    using Xunit;
 
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-    using DelimitedFileParser.Builder;
-    using DelimitedFileParser.Parser;
-
-    [TestClass]
     public class CsvWithWhitespaceTest
     {
-        [TestMethod]
+        [Fact]
         public void With_a_csv_containing_content_with_whitespaces()
         {
-            const string Csv = "Col1,Col2\n white space , another \n";
+            var rows = ParserTestHelpers.ParseAll<CsvData>("Col1,Col2\n white space , another \n");
 
-            var parser = DelimitedInputBuilder.For<CsvData>().MapFromAttributes().Build();
-
-            parser.RowParsed.Subscribe(
-                Observer.Create<ParsedRowResult<CsvData>>(
-                    r =>
-                        {
-                            r.Result.Col1.Should().Be("white space");
-                            r.Result.Col2.Should().Be("another");
-                        }));
-
-            parser.ParseStream(new MemoryStream(Encoding.UTF8.GetBytes(Csv)));
+            rows.Should().ContainSingle();
+            rows[0].Result.Col1.Should().Be("white space");
+            rows[0].Result.Col2.Should().Be("another");
         }
 
-        class CsvData
+        [Fact]
+        public void With_a_csv_containing_content_with_whitespaces_in_quotes()
+        {
+            var rows = ParserTestHelpers.ParseAll<CsvData>("Col1,Col2\n\" white space \", \" another \" \n");
+
+            rows.Should().ContainSingle();
+            rows[0].Result.Col1.Should().Be(" white space ");
+            rows[0].Result.Col2.Should().Be(" another ");
+        }
+
+        public class CsvData
         {
             public string Col1 { get; set; }
 

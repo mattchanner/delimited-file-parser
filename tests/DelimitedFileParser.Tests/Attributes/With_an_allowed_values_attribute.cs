@@ -1,18 +1,14 @@
-﻿namespace DelimitedFileParser.Tests.Attributes
+namespace DelimitedFileParser.Tests.Attributes
 {
     using System.Linq;
-
-    using FluentAssertions;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
-
     using DelimitedFileParser.Attributes;
     using DelimitedFileParser.Validation;
+    using FluentAssertions;
+    using Xunit;
 
-    [TestClass]
     public class AllowedValuesAttributeToFieldValidatorTest
     {
-        [TestMethod]
+        [Fact]
         public void With_an_allowed_values_validator()
         {
             var attr = new AllowedValuesAttribute("one", "two");
