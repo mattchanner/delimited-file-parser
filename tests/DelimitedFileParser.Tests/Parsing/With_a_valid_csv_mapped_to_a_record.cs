@@ -1,5 +1,6 @@
 namespace DelimitedFileParser.Tests.Parsing
 {
+    using System;
     using System.Linq;
     using FluentAssertions;
     using Xunit;
@@ -57,6 +58,22 @@ namespace DelimitedFileParser.Tests.Parsing
             ParserTestHelpers.ParserFor<TestRecord>().Parse(stream).ToList();
 
             stream.CanRead.Should().BeTrue();
+        }
+
+        [Fact]
+        public void Enumerating_a_stream_result_twice_reads_from_where_the_stream_is()
+        {
+            var stream = ParserTestHelpers.ToStream(Csv);
+            var rows = ParserTestHelpers.ParserFor<TestRecord>().Parse(stream);
+
+            rows.Should().HaveCount(2);
+
+            // The first enumeration left the stream at its end, so the second finds no header row
+            Action again = () => rows.ToList();
+            again.Should().Throw<InvalidFileHeaderRowException>();
+
+            stream.Position = 0;
+            rows.Should().HaveCount(2);
         }
 
         public class TestRecord
