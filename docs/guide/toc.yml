@@ -1,0 +1,22 @@
+- name: Getting started
+  href: getting-started.md
+- name: Describing records
+  items:
+  - name: Mapping records
+    href: mapping-records.md
+  - name: Types and conversions
+    href: types-and-conversions.md
+  - name: Validation
+    href: validation.md
+- name: Reading files
+  items:
+  - name: Reading files
+    href: reading-files.md
+  - name: File format
+    href: file-format.md
+  - name: Example files
+    href: example-files.md
+- name: Recipes
+  href: recipes.md
+- name: Migrating from 1.x
+  href: migrating-from-1.x.md

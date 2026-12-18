@@ -222,6 +222,7 @@ pre {
 }
 
 .install code {
+  min-width: 0;
   background: none;
   padding: 0;
   font-size: 0.95rem;
@@ -861,6 +862,25 @@ pre {
 
   .hero {
     padding-top: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .top nav {
+    width: 100%;
+    margin-left: -0.55rem;
+  }
+
+  .top nav a {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .top nav .nav-try {
+    display: none;
+  }
+
+  .top nav .nav-github {
+    margin-left: auto;
   }
 }
 
